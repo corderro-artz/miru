@@ -16,11 +16,14 @@ import version
 
 OUTPUT = ROOT / "artifacts"
 
-# Ad-hoc signing supports local execution, without Developer ID or notarization. It needs no time
-# from Apple's server, and asking for one makes a build fail when that server or the clock is off.
-SIGN = ("codesign", "--force", "--timestamp=none", "--sign", "-")
+# Ad-hoc signing supports local execution, without Developer ID or notarization.
+SIGN = ("codesign", "--force", "--sign", "-")
 
 RIDS = ("win-x64", "linux-x64", "osx-x64", "osx-arm64")
+
+
+def signed(file):
+    return subprocess.run(["codesign", "--verify", "--strict", file], capture_output=True).returncode == 0
 
 
 def bundle(app, app_version):
@@ -41,9 +44,11 @@ def bundle(app, app_version):
     plist.write_bytes(plistlib.dumps(info))
     subprocess.run(["plutil", "-lint", plist], check=True)
     # macOS counts every file beside the executable as code, the .NET assemblies too, so each
-    # needs a signature before the app does. The executable itself gets the one of the app.
+    # needs a signature before the app does. The executable itself gets the one of the app. A native
+    # library keeps the signature of its maker: codesign fails to replace one whose own signing time
+    # and timestamp are over three minutes apart, as in .NET 10.0.16's libclrgc.dylib for Apple silicon.
     for file in (contents / "MacOS").rglob("*"):
-        if file.is_file() and file.name != info["CFBundleExecutable"]:
+        if file.is_file() and file.name != info["CFBundleExecutable"] and not signed(file):
             subprocess.run([*SIGN, file], check=True)
     subprocess.run([*SIGN, app], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
