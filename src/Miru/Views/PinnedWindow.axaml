@@ -9,7 +9,8 @@
   <!-- Give the frame unbounded height so it measures the tool, not the desktop. -->
   <StackPanel>
     <vs:VsWindowFrame Keys="Close" Title="Readings" DrivesWindow="True" ShowCollapse="False">
-      <StackPanel Spacing="12" Margin="16">
+      <!-- On macOS the frame itself leaves 8 round the page, so the space to the window edge is 16 everywhere. -->
+      <StackPanel Spacing="12" Margin="{OnPlatform 16, macOS=8}">
         <DockPanel HorizontalSpacing="12">
           <v:ReadingStamp DockPanel.Dock="Right" DataContext="{Binding Live}"/>
           <TextBlock Classes="key" vs:Capitals.Text="System load" VerticalAlignment="Center"/>
