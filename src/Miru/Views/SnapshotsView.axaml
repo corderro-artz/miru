@@ -1,0 +1,77 @@
+<vs:AppPage xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft"
+            xmlns:m="using:Vaporsoft.Miru.Models"
+            xmlns:r="using:Vaporsoft.Miru.Reading"
+            xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+            x:Class="Vaporsoft.Miru.Views.SnapshotsView"
+            x:DataType="vm:SnapshotsViewModel"
+            Kanji="較" Number="04" Path="Miru / Snapshots" DocumentId="MI-SN-01" Title="What changed">
+  <vs:AppPage.Actions>
+    <TextBlock Classes="note" VerticalAlignment="Center" Text="Choose Continue reading in the tray to save a snapshot."
+               IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).Live.IsPaused}"/>
+    <Button Classes="primary" vs:Icon.Lead="save" Content="Save a snapshot now" AutomationProperties.AutomationId="SaveSnapshot" Click="OnSaveClick"
+            IsEnabled="{Binding !$parent[Window].((vm:MainViewModel)DataContext).Live.IsPaused}"/>
+  </vs:AppPage.Actions>
+
+  <vs:Status Kind="Ok" Content="Snapshot saved" IsVisible="{Binding SaveConfirmed}"
+             AutomationProperties.AutomationId="SnapshotSaved" AutomationProperties.Name="Snapshot saved" AutomationProperties.LiveSetting="Polite"/>
+  <vs:Callout x:Name="SaveNotice" Title="{Binding SaveNotice.Title}" Kind="{Binding SaveNotice.Kind, FallbackValue=Danger}"
+              IsVisible="{Binding SaveNotice, Converter={x:Static ObjectConverters.IsNotNull}}"
+              AutomationProperties.AutomationId="SnapshotSaveNotice" AutomationProperties.Name="{Binding SaveNotice.Detail}"
+              AutomationProperties.LiveSetting="Polite">
+    <TextBlock Text="{Binding SaveNotice.Detail}" TextWrapping="Wrap"/>
+  </vs:Callout>
+
+  <vs:Section Number="01" Title="Compare snapshots" Boxed="False" IsVisible="{Binding Saved.Count}">
+    <WrapPanel>
+      <StackPanel Width="268" MaxWidth="268" Margin="0,0,16,8" Spacing="6">
+        <TextBlock Classes="key" vs:Capitals.Text="Before (UTC)"/>
+        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Saved}" SelectedItem="{Binding Before}" AutomationProperties.Name="Before snapshot" DisplayMemberBinding="{Binding Name, DataType=r:SavedSnapshot}" PlaceholderText="Choose a snapshot"/>
+      </StackPanel>
+      <StackPanel Width="268" MaxWidth="268" Margin="0,0,0,8" Spacing="6">
+        <TextBlock Classes="key" vs:Capitals.Text="After (UTC)"/>
+        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Saved}" SelectedItem="{Binding After}" AutomationProperties.Name="After snapshot" DisplayMemberBinding="{Binding Name, DataType=r:SavedSnapshot}" PlaceholderText="Choose a snapshot"/>
+      </StackPanel>
+    </WrapPanel>
+  </vs:Section>
+
+  <vs:EmptyState Kanji="較" Title="{Binding EmptyTitle}" Message="{Binding EmptyMessage}" IsVisible="{Binding !CanCompare}"/>
+
+  <vs:Section Number="02" Title="Changes" Boxed="False" IsVisible="{Binding CanCompare}">
+    <TextBlock Classes="value" Text="{Binding ComparisonSummary}" TextWrapping="Wrap"/>
+    <TextBlock Classes="note" TextWrapping="Wrap"
+               Text="Miru compares visible Hardware fields before rounding. Processes are excluded."/>
+    <TextBlock Classes="note" Foreground="{DynamicResource Vs.Brush.Warn}" Text="{Binding CoverageNote}" TextWrapping="Wrap"
+               IsVisible="{Binding CoverageNote, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+    <ItemsControl ItemsSource="{Binding Changes}" IsVisible="{Binding Changes.Count}">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="24"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate DataType="m:HardwareChange">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="h3" Text="{Binding Name}"/>
+            <vs:CompareView Before="{Binding Before}" After="{Binding After}" OnlyChanges="True" AutomationProperties.Name="{Binding Name}"
+                            BeforeTitle="{Binding $parent[vs:AppPage].((vm:SnapshotsViewModel)DataContext).Before.Name}"
+                            AfterTitle="{Binding $parent[vs:AppPage].((vm:SnapshotsViewModel)DataContext).After.Name}"/>
+          </StackPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </vs:Section>
+
+  <vs:Section Number="03" Title="Comparison coverage" Boxed="False" IsVisible="{Binding CanCompare}">
+    <StackPanel Spacing="3" IsVisible="{Binding Incomplete, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TextBlock Classes="key" vs:Capitals.Text="Partial readings skipped"/>
+      <TextBlock Classes="note" Text="{Binding Incomplete}" TextWrapping="Wrap"/>
+    </StackPanel>
+    <StackPanel Spacing="3" IsVisible="{Binding Missing, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TextBlock Classes="key" vs:Capitals.Text="Unavailable in one or both"/>
+      <TextBlock Classes="note" Text="{Binding Missing}" TextWrapping="Wrap"/>
+    </StackPanel>
+    <StackPanel Spacing="3" IsVisible="{Binding Same, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TextBlock Classes="key" vs:Capitals.Text="Unchanged"/>
+      <TextBlock Classes="note" Text="{Binding Same}" TextWrapping="Wrap"/>
+    </StackPanel>
+  </vs:Section>
+</vs:AppPage>

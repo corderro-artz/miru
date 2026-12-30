@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vs="urn:vaporsoft"
+        xmlns:v="using:Vaporsoft.Miru.Views"
+        xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+        x:Class="Vaporsoft.Miru.Views.PinnedWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Miru readings" Width="312" SizeToContent="Height" CanResize="False" WindowDecorations="None" ShowInTaskbar="False" Topmost="True">
+  <!-- Give the frame unbounded height so it measures the tool, not the desktop. -->
+  <StackPanel>
+    <vs:VsWindowFrame Keys="Close" Title="Readings" DrivesWindow="True" ShowCollapse="False">
+      <StackPanel Spacing="12" Margin="16">
+        <DockPanel HorizontalSpacing="12">
+          <v:ReadingStamp DockPanel.Dock="Right" DataContext="{Binding Live}"/>
+          <TextBlock Classes="key" vs:Capitals.Text="System load" VerticalAlignment="Center"/>
+        </DockPanel>
+        <UniformGrid Columns="2" ColumnSpacing="12">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="key" vs:Capitals.Text="Processor"/>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <vs:Meter Look="Loom" IsVisible="{Binding Live.Processor, Converter={x:Static ObjectConverters.IsNotNull}}" Value="{Binding Live.Processor, TargetNullValue=0}" AutomationProperties.Name="Processor"/>
+              <TextBlock Classes="h3" Text="{Binding Live.Processor, Converter={x:Static v:Converters.Whole}}" VerticalAlignment="Center"/>
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Spacing="8">
+            <TextBlock Classes="key" vs:Capitals.Text="Memory"/>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <vs:Meter Look="Loom" IsVisible="{Binding Live.Memory, Converter={x:Static ObjectConverters.IsNotNull}}" Value="{Binding Live.Memory, TargetNullValue=0}" AutomationProperties.Name="Memory"/>
+              <TextBlock Classes="h3" Text="{Binding Live.Memory, Converter={x:Static v:Converters.Whole}}" VerticalAlignment="Center"/>
+            </StackPanel>
+          </StackPanel>
+        </UniformGrid>
+      </StackPanel>
+    </vs:VsWindowFrame>
+  </StackPanel>
+</Window>

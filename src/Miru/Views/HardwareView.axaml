@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="urn:vaporsoft"
+             xmlns:v="using:Vaporsoft.Miru.Views"
+             xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+             x:Class="Vaporsoft.Miru.Views.HardwareView"
+             x:DataType="vm:HardwareViewModel">
+  <Grid ColumnDefinitions="Auto,*">
+    <v:NavView DataContext="{Binding Nav}"/>
+    <ContentControl Grid.Column="1" Content="{Binding Nav.Current}">
+      <ContentControl.ContentTemplate>
+        <DataTemplate DataType="vm:HardwarePage">
+          <vs:AppPage Kanji="基" Number="02" Path="{Binding Group, StringFormat='Miru / Hardware / {0}'}" DocumentId="{Binding DocumentId}" Title="{Binding Name}" Fill="{Binding HasTable}">
+            <vs:AppPage.Actions>
+              <vs:Segments ItemsSource="{Binding Settings.ValueNames.Options}" SelectedItem="{Binding Settings.ValueNames.Selected}" AutomationProperties.Name="Name values by" IsVisible="{Binding !IsList}"/>
+            </vs:AppPage.Actions>
+
+            <Grid ColumnDefinitions="1.85*,0.85*,0.8*,1.3*,1.05*" ColumnSpacing="8">
+              <vs:SpecChip Title="Source"><TextBlock Classes="value" Text="{Binding Kind.Source, Converter={x:Static v:Converters.OrDash}}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/></vs:SpecChip>
+              <vs:SpecChip Grid.Column="1" Title="Read in" Value="{Binding Kind.Milliseconds, Converter={x:Static v:Converters.Milliseconds}}"/>
+              <vs:SpecChip Grid.Column="2" Title="Items" Value="{Binding Kind.Count}"/>
+              <vs:SpecChip Grid.Column="3" Title="Status">
+                <vs:Status Kind="{Binding StatusTone}"><TextBlock Classes="value" Text="{Binding Status}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/></vs:Status>
+              </vs:SpecChip>
+              <vs:SpecChip Grid.Column="4" Title="Read at" Value="{Binding Kind.ReadAt, Converter={x:Static v:Converters.Time}}"/>
+            </Grid>
+
+            <!-- Values are missing. The page says which, and how to get them. -->
+            <vs:Section IsVisible="{Binding HasGap}">
+              <vs:SettingsRow Icon="warning" Title="Some values are missing" Help="{Binding Kind.Message}">
+                <Button Classes="small" Content="Read as administrator" IsVisible="{Binding OffersAdministrator}" Command="{Binding ReadAsAdministratorCommand}"/>
+              </vs:SettingsRow>
+            </vs:Section>
+
+            <vs:Section IsVisible="{Binding HasInventory}" Title="Selected device">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <TextBlock Classes="h3" Text="{Binding CardTitle}" TextWrapping="Wrap" MaxLines="3" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True" VerticalAlignment="Center"/>
+                <vs:ItemNavigator Grid.Column="1" Look="Framed" ItemCount="{Binding Parts.Count, Mode=OneWay}" SelectedIndex="{Binding SelectedIndex, Mode=OneWay}"
+                                  SelectionInvoked="OnDeviceSelectionInvoked" DataContextChanged="OnDeviceNavigatorContextChanged" MinWidth="160" AutomationProperties.Name="{Binding Name, StringFormat='Choose a device in {0}'}"/>
+              </Grid>
+            </vs:Section>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="32" IsVisible="{Binding HasLabels}">
+              <vs:Section Number="01" Title="Every system" VerticalAlignment="Top">
+                <vs:Section.Actions><TextBlock Classes="key" vs:Capitals.Text="{Binding Shared.Count, Converter={x:Static v:Converters.Values}}"/></vs:Section.Actions>
+                <vs:DetailList ItemsSource="{Binding Shared}" TitleBinding="{Binding Name}" ValueBinding="{Binding Value}" NoteBinding="{Binding Note}"/>
+              </vs:Section>
+              <vs:Section Grid.Column="1" Number="02" Title="Depends on the system" Note="{Binding SystemNote}" Boxed="{Binding HasSystemOnly}" VerticalAlignment="Top">
+                <vs:DetailList ItemsSource="{Binding SystemOnly}" TitleBinding="{Binding Name}" ValueBinding="{Binding Value}" NoteBinding="{Binding Note}" GroupBinding="{Binding Group}"
+                               IsVisible="{Binding HasSystemOnly}"/>
+              </vs:Section>
+            </Grid>
+
+            <!-- A table keeps the capitals of a name, which a label does not need. -->
+            <DockPanel VerticalSpacing="12" IsVisible="{Binding HasProperties}">
+              <vs:Caption DockPanel.Dock="Top" Number="01" Title="Properties"><TextBlock Classes="key" vs:Capitals.Text="{Binding Rows.Count, Converter={x:Static v:Converters.Values}}"/></vs:Caption>
+              <vs:Table ItemsSource="{Binding Rows}" AutomationProperties.Name="{Binding Name}">
+                <vs:Column x:DataType="vm:ValueRow" Title="Name" Binding="{Binding Name}" Width="3*"/>
+                <vs:Column x:DataType="vm:ValueRow" Title="Value" Binding="{Binding Value}" Width="2*"/>
+                <vs:Column x:DataType="vm:ValueRow" Title="Systems" Binding="{Binding Group, TargetNullValue='Every system'}" Width="152"/>
+                <vs:Column x:DataType="vm:ValueRow" Title="Note" Binding="{Binding Note}" Width="2*"/>
+              </vs:Table>
+            </DockPanel>
+
+            <DockPanel VerticalSpacing="12" IsVisible="{Binding HasList}">
+              <vs:Caption DockPanel.Dock="Top" Number="01" Title="All"><TextBlock Classes="key" vs:Capitals.Text="{Binding Rows.Count, Converter={x:Static v:Converters.Values}}"/></vs:Caption>
+              <vs:Table ItemsSource="{Binding Rows}" AutomationProperties.Name="{Binding Name}">
+                <vs:Column x:DataType="vm:ValueRow" Title="Name" Binding="{Binding Name}" Width="*" Sort="Ascending"/>
+                <vs:Column x:DataType="vm:ValueRow" Title="Value" Binding="{Binding Value}" Width="*"/>
+              </vs:Table>
+            </DockPanel>
+
+            <vs:EmptyState Kanji="{Binding EmptyKanji}" Title="{Binding EmptyTitle}" Message="{Binding Kind.Message}" IsVisible="{Binding !HasValues}">
+              <Button Classes="primary" Content="Read as administrator" IsVisible="{Binding OffersAdministrator}" Command="{Binding ReadAsAdministratorCommand}"/>
+            </vs:EmptyState>
+          </vs:AppPage>
+        </DataTemplate>
+      </ContentControl.ContentTemplate>
+    </ContentControl>
+  </Grid>
+</UserControl>

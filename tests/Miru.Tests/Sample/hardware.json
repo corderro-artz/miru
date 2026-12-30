@@ -1,0 +1,2038 @@
+[
+  {
+    "id": "pc",
+    "group": "Computer",
+    "glyph": "server",
+    "name": "Computer",
+    "summary": "Desktop",
+    "source": "Win32_ComputerSystem",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "WORKSTATION-01",
+        "shared": [
+          {
+            "label": "Maker",
+            "value": "ASUS",
+            "property": "Manufacturer"
+          },
+          {
+            "label": "Model",
+            "value": "System Product Name",
+            "property": "Model"
+          },
+          {
+            "label": "Name",
+            "value": "WORKSTATION-01",
+            "property": "Name"
+          },
+          {
+            "label": "Network name",
+            "value": "workstation-01",
+            "property": "DnsHostName"
+          },
+          {
+            "label": "Kind",
+            "value": "Desktop",
+            "property": "PCSystemType"
+          },
+          {
+            "label": "System type",
+            "value": "x64-based PC",
+            "property": "SystemType"
+          },
+          {
+            "label": "Processors",
+            "value": "1",
+            "property": "NumberOfProcessors"
+          },
+          {
+            "label": "Logical processors",
+            "value": "32",
+            "property": "NumberOfLogicalProcessors"
+          },
+          {
+            "label": "Memory",
+            "value": "31.2 GB",
+            "property": "TotalPhysicalMemory"
+          },
+          {
+            "label": "Hypervisor",
+            "value": "Not running",
+            "property": "HypervisorPresent"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Family",
+            "value": "To be filled by O.E.M.",
+            "property": "SystemFamily",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "SKU number",
+            "value": "SKU",
+            "property": "SystemSkuNumber",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Workgroup",
+            "value": "WORKGROUP",
+            "property": "Workgroup",
+            "systems": "Windows"
+          },
+          {
+            "label": "Boot state",
+            "value": "Normal boot",
+            "property": "BootupState",
+            "systems": "Windows"
+          },
+          {
+            "label": "Thermal state",
+            "value": "Safe",
+            "property": "ThermalState",
+            "systems": "Windows"
+          },
+          {
+            "label": "Woken by",
+            "value": "Power switch",
+            "property": "WakeUpType",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "board",
+    "group": "Computer",
+    "glyph": "layout-grid",
+    "name": "Base board",
+    "summary": "ROG STRIX X670E-F GAMING WIFI",
+    "source": "Win32_BaseBoard",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "ROG STRIX X670E-F GAMING WIFI",
+        "shared": [
+          {
+            "label": "Maker",
+            "value": "ASUSTeK COMPUTER INC.",
+            "property": "Manufacturer"
+          },
+          {
+            "label": "Product",
+            "value": "ROG STRIX X670E-F GAMING WIFI",
+            "property": "Product"
+          },
+          {
+            "label": "Name",
+            "value": "Base Board",
+            "property": "Name"
+          },
+          {
+            "label": "Caption",
+            "value": "Base Board",
+            "property": "Caption"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Revision",
+            "value": "Rev 1.xx",
+            "property": "Version",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Serial number",
+            "value": "SAMPLE-0001",
+            "property": "SerialNumber",
+            "isPrivate": true,
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Tag",
+            "value": "Base Board",
+            "property": "Tag",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Hosting board",
+            "value": "Yes",
+            "property": "HostingBoard",
+            "systems": "Windows"
+          },
+          {
+            "label": "Replaceable",
+            "value": "Yes",
+            "property": "Replaceable",
+            "systems": "Windows"
+          },
+          {
+            "label": "Status",
+            "value": "OK",
+            "property": "Status",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bios",
+    "group": "Computer",
+    "glyph": "chip",
+    "name": "BIOS",
+    "summary": "1905",
+    "source": "Win32_BIOS",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "American Megatrends 1905",
+        "shared": [
+          {
+            "label": "Maker",
+            "value": "American Megatrends",
+            "property": "Manufacturer"
+          },
+          {
+            "label": "Version",
+            "value": "1905",
+            "property": "SmbiosBiosVersion"
+          },
+          {
+            "label": "Released",
+            "value": "12 Jan 2024",
+            "property": "ReleaseDate"
+          },
+          {
+            "label": "SMBIOS table",
+            "value": "Present",
+            "property": "SmbiosPresent"
+          },
+          {
+            "label": "Primary",
+            "value": "Yes",
+            "property": "PrimaryBios"
+          },
+          {
+            "label": "Serial number",
+            "value": "SAMPLE-0001",
+            "property": "SerialNumber",
+            "isPrivate": true
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "System BIOS",
+            "value": "5.27",
+            "property": "SystemBiosMajorVersion, SystemBiosMinorVersion",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Vendor version",
+            "value": "ALASKA - 1072009",
+            "property": "Version",
+            "systems": "Windows and macOS"
+          },
+          {
+            "label": "SMBIOS version",
+            "value": "3.5",
+            "property": "SmbiosMajorVersion, SmbiosMinorVersion",
+            "systems": "Windows"
+          },
+          {
+            "label": "Language",
+            "value": "en|US|iso8859-1",
+            "property": "CurrentLanguage",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cpu",
+    "group": "Computer",
+    "glyph": "cpu",
+    "name": "Processor",
+    "summary": "16 cores",
+    "source": "Win32_Processor",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "AMD Ryzen 9 7950X",
+        "shared": [
+          {
+            "label": "Maker",
+            "value": "AuthenticAMD",
+            "property": "Manufacturer"
+          },
+          {
+            "label": "Architecture",
+            "value": "x64",
+            "property": "Architecture"
+          },
+          {
+            "label": "Cores",
+            "value": "16",
+            "property": "NumberOfCores"
+          },
+          {
+            "label": "Enabled cores",
+            "value": "16",
+            "property": "NumberOfEnabledCore"
+          },
+          {
+            "label": "Threads",
+            "value": "32",
+            "property": "ThreadCount"
+          },
+          {
+            "label": "Logical processors",
+            "value": "32",
+            "property": "NumberOfLogicalProcessors"
+          },
+          {
+            "label": "Maximum clock",
+            "value": "4,501 MHz",
+            "property": "MaxClockSpeed"
+          },
+          {
+            "label": "Level 2 cache",
+            "value": "16 MB",
+            "property": "L2CacheSize"
+          },
+          {
+            "label": "Level 3 cache",
+            "value": "64 MB",
+            "property": "L3CacheSize"
+          },
+          {
+            "label": "Address width",
+            "value": "64-bit",
+            "property": "AddressWidth"
+          },
+          {
+            "label": "Data width",
+            "value": "64-bit",
+            "property": "DataWidth"
+          },
+          {
+            "label": "Level",
+            "value": "25",
+            "property": "Level"
+          },
+          {
+            "label": "Stepping",
+            "value": "2",
+            "property": "Stepping"
+          },
+          {
+            "label": "Virtualization",
+            "value": "Supported",
+            "property": "VMMonitorModeExtensions",
+            "note": "Windows says no while a hypervisor runs"
+          },
+          {
+            "label": "Load",
+            "value": "34%",
+            "property": "LoadPercentage"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Current clock",
+            "value": "4,501 MHz",
+            "property": "CurrentClockSpeed",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Second-level paging",
+            "value": "Supported",
+            "property": "SecondLevelAddressTranslationExtensions",
+            "systems": "Windows and Linux",
+            "note": "Windows says no while a hypervisor runs"
+          },
+          {
+            "label": "Socket",
+            "value": "AM5",
+            "property": "SocketDesignation",
+            "systems": "Windows"
+          },
+          {
+            "label": "External clock",
+            "value": "100 MHz",
+            "property": "ExtClock",
+            "systems": "Windows"
+          },
+          {
+            "label": "Voltage",
+            "value": "1.2 V",
+            "property": "CurrentVoltage",
+            "systems": "Windows"
+          },
+          {
+            "label": "Firmware virtualization",
+            "value": "On",
+            "property": "VirtualizationFirmwareEnabled",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ram",
+    "group": "Computer",
+    "glyph": "ram",
+    "name": "Memory",
+    "summary": "2 modules",
+    "source": "Win32_PhysicalMemory",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "DIMM A2",
+        "shared": [
+          {
+            "label": "Size",
+            "value": "16 GB",
+            "property": "Capacity"
+          },
+          {
+            "label": "Type",
+            "value": "DDR5",
+            "property": "SmbiosMemoryType"
+          },
+          {
+            "label": "Form",
+            "value": "DIMM",
+            "property": "FormFactor"
+          },
+          {
+            "label": "Slot",
+            "value": "DIMM_A2",
+            "property": "DeviceLocator"
+          },
+          {
+            "label": "Bank",
+            "value": "P0 CHANNEL A",
+            "property": "BankLabel"
+          },
+          {
+            "label": "Rated speed",
+            "value": "6,000 MT/s",
+            "property": "Speed"
+          },
+          {
+            "label": "Running at",
+            "value": "6,000 MT/s",
+            "property": "ConfiguredClockSpeed"
+          },
+          {
+            "label": "Voltage",
+            "value": "1.35 V",
+            "property": "ConfiguredVoltage"
+          },
+          {
+            "label": "Voltage range",
+            "value": "1.1 to 1.35 V",
+            "property": "MinVoltage, MaxVoltage"
+          },
+          {
+            "label": "Data width",
+            "value": "64-bit",
+            "property": "DataWidth"
+          },
+          {
+            "label": "Total width",
+            "value": "64-bit",
+            "property": "TotalWidth"
+          },
+          {
+            "label": "Maker",
+            "value": "G.Skill",
+            "property": "Manufacturer"
+          },
+          {
+            "label": "Part number",
+            "value": "F5-6000J3038F16G",
+            "property": "PartNumber"
+          },
+          {
+            "label": "Serial number",
+            "value": "SAMPLE-0001",
+            "property": "SerialNumber",
+            "isPrivate": true
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Interleave depth",
+            "value": "1",
+            "property": "InterleaveDataDepth",
+            "systems": "Windows"
+          },
+          {
+            "label": "Interleave position",
+            "value": "1",
+            "property": "InterleavePosition",
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "DIMM B2",
+        "shared": [
+          {
+            "label": "Size",
+            "value": "16 GB",
+            "property": "Capacity"
+          },
+          {
+            "label": "Type",
+            "value": "DDR5",
+            "property": "SmbiosMemoryType"
+          },
+          {
+            "label": "Form",
+            "value": "DIMM",
+            "property": "FormFactor"
+          },
+          {
+            "label": "Slot",
+            "value": "DIMM_B2",
+            "property": "DeviceLocator"
+          },
+          {
+            "label": "Bank",
+            "value": "P0 CHANNEL B",
+            "property": "BankLabel"
+          },
+          {
+            "label": "Rated speed",
+            "value": "6,000 MT/s",
+            "property": "Speed"
+          },
+          {
+            "label": "Running at",
+            "value": "6,000 MT/s",
+            "property": "ConfiguredClockSpeed"
+          },
+          {
+            "label": "Voltage",
+            "value": "1.35 V",
+            "property": "ConfiguredVoltage"
+          },
+          {
+            "label": "Voltage range",
+            "value": "1.1 to 1.35 V",
+            "property": "MinVoltage, MaxVoltage"
+          },
+          {
+            "label": "Data width",
+            "value": "64-bit",
+            "property": "DataWidth"
+          },
+          {
+            "label": "Total width",
+            "value": "64-bit",
+            "property": "TotalWidth"
+          },
+          {
+            "label": "Maker",
+            "value": "G.Skill",
+            "property": "Manufacturer"
+          },
+          {
+            "label": "Part number",
+            "value": "F5-6000J3038F16G",
+            "property": "PartNumber"
+          },
+          {
+            "label": "Serial number",
+            "value": "SAMPLE-0001",
+            "property": "SerialNumber",
+            "isPrivate": true
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Interleave depth",
+            "value": "1",
+            "property": "InterleaveDataDepth",
+            "systems": "Windows"
+          },
+          {
+            "label": "Interleave position",
+            "value": "1",
+            "property": "InterleavePosition",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gpu",
+    "group": "Computer",
+    "glyph": "gpu",
+    "name": "Graphics",
+    "summary": "16 GB",
+    "source": "Win32_VideoController",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "NVIDIA GeForce RTX 4080",
+        "shared": [
+          {
+            "label": "Maker",
+            "value": "NVIDIA",
+            "property": "AdapterCompatibility"
+          },
+          {
+            "label": "Processor",
+            "value": "GeForce RTX 4080",
+            "property": "VideoProcessor"
+          },
+          {
+            "label": "Graphics memory",
+            "value": "16 GB",
+            "property": "AdapterRam",
+            "note": "From the registry on Windows"
+          },
+          {
+            "label": "Adapter-reported width",
+            "value": "3,840 px",
+            "property": "CurrentHorizontalResolution"
+          },
+          {
+            "label": "Adapter-reported height",
+            "value": "2,160 px",
+            "property": "CurrentVerticalResolution"
+          },
+          {
+            "label": "Drivers",
+            "value": "nvldumdx.dll",
+            "property": "InstalledDisplayDrivers"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Driver version",
+            "value": "32.0.15.6614",
+            "property": "DriverVersion",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Adapter-reported refresh",
+            "value": "144 Hz",
+            "property": "CurrentRefreshRate",
+            "systems": "Windows and macOS"
+          },
+          {
+            "label": "Driver date",
+            "value": "4 Dec 2026",
+            "property": "DriverDate",
+            "systems": "Windows"
+          },
+          {
+            "label": "Color depth",
+            "value": "32-bit",
+            "property": "CurrentBitsPerPixel",
+            "systems": "Windows"
+          },
+          {
+            "label": "Highest refresh rate",
+            "value": "144 Hz",
+            "property": "MaxRefreshRate",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "disk",
+    "group": "Storage",
+    "glyph": "hard-drive",
+    "name": "Disk drives",
+    "summary": "3",
+    "source": "Win32_DiskDrive",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "Samsung SSD 990 PRO",
+        "shared": [
+          {
+            "label": "Model",
+            "value": "Samsung SSD 990 PRO",
+            "property": "Model"
+          },
+          {
+            "label": "Size",
+            "value": "1 TB",
+            "property": "Size"
+          },
+          {
+            "label": "Connection",
+            "value": "SCSI",
+            "property": "InterfaceType"
+          },
+          {
+            "label": "Media",
+            "value": "Fixed hard disk media",
+            "property": "MediaType"
+          },
+          {
+            "label": "Firmware",
+            "value": "4B2QJXD7",
+            "property": "FirmwareRevision"
+          },
+          {
+            "label": "Partitions",
+            "value": "4",
+            "property": "Partitions"
+          },
+          {
+            "label": "Sector size",
+            "value": "512 bytes",
+            "property": "BytesPerSector"
+          },
+          {
+            "label": "Sectors",
+            "value": "1,953,520,065",
+            "property": "TotalSectors"
+          },
+          {
+            "label": "Index",
+            "value": "0",
+            "property": "Index"
+          },
+          {
+            "label": "Path",
+            "value": "\\\\.\\PHYSICALDRIVE0",
+            "property": "DeviceId",
+            "note": "/dev/… on Linux and macOS"
+          },
+          {
+            "label": "Media loaded",
+            "value": "Yes",
+            "property": "MediaLoaded"
+          },
+          {
+            "label": "Serial number",
+            "value": "SAMPLE-0001",
+            "property": "SerialNumber",
+            "isPrivate": true
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "SCSI bus and port",
+            "value": "0, 0",
+            "property": "ScsiBus, ScsiPort",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Cylinders",
+            "value": "121,601",
+            "property": "TotalCylinders",
+            "systems": "Windows"
+          },
+          {
+            "label": "Tracks per cylinder",
+            "value": "255",
+            "property": "TracksPerCylinder",
+            "systems": "Windows"
+          },
+          {
+            "label": "Status",
+            "value": "OK",
+            "property": "Status",
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "WD_BLACK SN850X",
+        "shared": [
+          {
+            "label": "Model",
+            "value": "WD_BLACK SN850X",
+            "property": "Model"
+          },
+          {
+            "label": "Size",
+            "value": "4 TB",
+            "property": "Size"
+          },
+          {
+            "label": "Connection",
+            "value": "SCSI",
+            "property": "InterfaceType"
+          },
+          {
+            "label": "Media",
+            "value": "Fixed hard disk media",
+            "property": "MediaType"
+          },
+          {
+            "label": "Firmware",
+            "value": "624331WD",
+            "property": "FirmwareRevision"
+          },
+          {
+            "label": "Partitions",
+            "value": "2",
+            "property": "Partitions"
+          },
+          {
+            "label": "Sector size",
+            "value": "512 bytes",
+            "property": "BytesPerSector"
+          },
+          {
+            "label": "Sectors",
+            "value": "7,814,032,065",
+            "property": "TotalSectors"
+          },
+          {
+            "label": "Index",
+            "value": "1",
+            "property": "Index"
+          },
+          {
+            "label": "Path",
+            "value": "\\\\.\\PHYSICALDRIVE1",
+            "property": "DeviceId",
+            "note": "/dev/… on Linux and macOS"
+          },
+          {
+            "label": "Media loaded",
+            "value": "Yes",
+            "property": "MediaLoaded"
+          },
+          {
+            "label": "Serial number",
+            "value": "SAMPLE-0001",
+            "property": "SerialNumber",
+            "isPrivate": true
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "SCSI bus and port",
+            "value": "0, 1",
+            "property": "ScsiBus, ScsiPort",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Cylinders",
+            "value": "486,401",
+            "property": "TotalCylinders",
+            "systems": "Windows"
+          },
+          {
+            "label": "Tracks per cylinder",
+            "value": "255",
+            "property": "TracksPerCylinder",
+            "systems": "Windows"
+          },
+          {
+            "label": "Status",
+            "value": "OK",
+            "property": "Status",
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "Seagate Expansion",
+        "shared": [
+          {
+            "label": "Model",
+            "value": "Seagate Expansion",
+            "property": "Model"
+          },
+          {
+            "label": "Size",
+            "value": "2 TB",
+            "property": "Size"
+          },
+          {
+            "label": "Connection",
+            "value": "USB",
+            "property": "InterfaceType"
+          },
+          {
+            "label": "Media",
+            "value": "External hard disk media",
+            "property": "MediaType"
+          },
+          {
+            "label": "Firmware",
+            "value": "0712",
+            "property": "FirmwareRevision"
+          },
+          {
+            "label": "Partitions",
+            "value": "1",
+            "property": "Partitions"
+          },
+          {
+            "label": "Sector size",
+            "value": "512 bytes",
+            "property": "BytesPerSector"
+          },
+          {
+            "label": "Sectors",
+            "value": "3,907,024,065",
+            "property": "TotalSectors"
+          },
+          {
+            "label": "Index",
+            "value": "2",
+            "property": "Index"
+          },
+          {
+            "label": "Path",
+            "value": "\\\\.\\PHYSICALDRIVE2",
+            "property": "DeviceId",
+            "note": "/dev/… on Linux and macOS"
+          },
+          {
+            "label": "Media loaded",
+            "value": "Yes",
+            "property": "MediaLoaded"
+          },
+          {
+            "label": "Serial number",
+            "value": "SAMPLE-0001",
+            "property": "SerialNumber",
+            "isPrivate": true
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "SCSI bus and port",
+            "value": "0, 2",
+            "property": "ScsiBus, ScsiPort",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Cylinders",
+            "value": "243,201",
+            "property": "TotalCylinders",
+            "systems": "Windows"
+          },
+          {
+            "label": "Tracks per cylinder",
+            "value": "255",
+            "property": "TracksPerCylinder",
+            "systems": "Windows"
+          },
+          {
+            "label": "Status",
+            "value": "OK",
+            "property": "Status",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "part",
+    "group": "Storage",
+    "glyph": "columns",
+    "name": "Partitions",
+    "summary": "2",
+    "source": "Win32_DiskPartition",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "Disk 0, partition 0",
+        "shared": [
+          {
+            "label": "Size",
+            "value": "260 MB",
+            "property": "Size"
+          },
+          {
+            "label": "Type",
+            "value": "GPT: System",
+            "property": "Type"
+          },
+          {
+            "label": "Disk",
+            "value": "0",
+            "property": "DiskIndex"
+          },
+          {
+            "label": "Index",
+            "value": "0",
+            "property": "Index"
+          },
+          {
+            "label": "Starts at",
+            "value": "1 MB",
+            "property": "StartingOffset"
+          },
+          {
+            "label": "Block size",
+            "value": "512 bytes",
+            "property": "BlockSize"
+          },
+          {
+            "label": "Boot partition",
+            "value": "Yes",
+            "property": "BootPartition"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Primary partition",
+            "value": "Yes",
+            "property": "PrimaryPartition",
+            "systems": "Windows"
+          },
+          {
+            "label": "Bootable",
+            "value": "Yes",
+            "property": "Bootable",
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "Disk 0, partition 1",
+        "shared": [
+          {
+            "label": "Size",
+            "value": "930 GB",
+            "property": "Size"
+          },
+          {
+            "label": "Type",
+            "value": "GPT: Basic data",
+            "property": "Type"
+          },
+          {
+            "label": "Disk",
+            "value": "0",
+            "property": "DiskIndex"
+          },
+          {
+            "label": "Index",
+            "value": "1",
+            "property": "Index"
+          },
+          {
+            "label": "Starts at",
+            "value": "277 MB",
+            "property": "StartingOffset"
+          },
+          {
+            "label": "Block size",
+            "value": "512 bytes",
+            "property": "BlockSize"
+          },
+          {
+            "label": "Boot partition",
+            "value": "No",
+            "property": "BootPartition"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Primary partition",
+            "value": "Yes",
+            "property": "PrimaryPartition",
+            "systems": "Windows"
+          },
+          {
+            "label": "Bootable",
+            "value": "No",
+            "property": "Bootable",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vol",
+    "group": "Storage",
+    "glyph": "layers",
+    "name": "Volumes",
+    "summary": "3",
+    "source": "Win32_Volume",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "C:\\",
+        "shared": [
+          {
+            "label": "Label",
+            "value": "System",
+            "property": "Label"
+          },
+          {
+            "label": "Size",
+            "value": "930 GB",
+            "property": "Capacity"
+          },
+          {
+            "label": "Free",
+            "value": "130 GB",
+            "property": "FreeSpace"
+          },
+          {
+            "label": "File system",
+            "value": "NTFS",
+            "property": "FileSystem"
+          },
+          {
+            "label": "Kind",
+            "value": "Local disk",
+            "property": "DriveType"
+          },
+          {
+            "label": "Boot volume",
+            "value": "Yes",
+            "property": "BootVolume"
+          },
+          {
+            "label": "Page file",
+            "value": "Yes",
+            "property": "PageFilePresent",
+            "note": "Swap on Linux"
+          },
+          {
+            "label": "Mounted at",
+            "value": "C:\\",
+            "property": "Name",
+            "note": "/ or /mnt/… on Linux"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "System volume",
+            "value": "No",
+            "property": "SystemVolume",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Block size",
+            "value": "4 KB",
+            "property": "BlockSize",
+            "systems": "Windows and macOS"
+          },
+          {
+            "label": "Drive letter",
+            "value": "C:",
+            "property": "DriveLetter",
+            "systems": "Windows"
+          },
+          {
+            "label": "Indexed",
+            "value": "Yes",
+            "property": "IndexingEnabled",
+            "systems": "Windows"
+          },
+          {
+            "label": "Compressed",
+            "value": "No",
+            "property": "Compressed",
+            "systems": "Windows"
+          },
+          {
+            "label": "Mounts itself",
+            "value": "Yes",
+            "property": "Automount",
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "D:\\",
+        "shared": [
+          {
+            "label": "Label",
+            "value": "Media",
+            "property": "Label"
+          },
+          {
+            "label": "Size",
+            "value": "3.6 TB",
+            "property": "Capacity"
+          },
+          {
+            "label": "Free",
+            "value": "2.2 TB",
+            "property": "FreeSpace"
+          },
+          {
+            "label": "File system",
+            "value": "NTFS",
+            "property": "FileSystem"
+          },
+          {
+            "label": "Kind",
+            "value": "Local disk",
+            "property": "DriveType"
+          },
+          {
+            "label": "Boot volume",
+            "value": "No",
+            "property": "BootVolume"
+          },
+          {
+            "label": "Page file",
+            "value": "No",
+            "property": "PageFilePresent",
+            "note": "Swap on Linux"
+          },
+          {
+            "label": "Mounted at",
+            "value": "D:\\",
+            "property": "Name",
+            "note": "/ or /mnt/… on Linux"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "System volume",
+            "value": "No",
+            "property": "SystemVolume",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Block size",
+            "value": "4 KB",
+            "property": "BlockSize",
+            "systems": "Windows and macOS"
+          },
+          {
+            "label": "Drive letter",
+            "value": "D:",
+            "property": "DriveLetter",
+            "systems": "Windows"
+          },
+          {
+            "label": "Indexed",
+            "value": "Yes",
+            "property": "IndexingEnabled",
+            "systems": "Windows"
+          },
+          {
+            "label": "Compressed",
+            "value": "No",
+            "property": "Compressed",
+            "systems": "Windows"
+          },
+          {
+            "label": "Mounts itself",
+            "value": "Yes",
+            "property": "Automount",
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "E:\\",
+        "shared": [
+          {
+            "label": "Label",
+            "value": "Backup",
+            "property": "Label"
+          },
+          {
+            "label": "Size",
+            "value": "1.8 TB",
+            "property": "Capacity"
+          },
+          {
+            "label": "Free",
+            "value": "1.6 TB",
+            "property": "FreeSpace"
+          },
+          {
+            "label": "File system",
+            "value": "exFAT",
+            "property": "FileSystem"
+          },
+          {
+            "label": "Kind",
+            "value": "Local disk",
+            "property": "DriveType"
+          },
+          {
+            "label": "Boot volume",
+            "value": "No",
+            "property": "BootVolume"
+          },
+          {
+            "label": "Page file",
+            "value": "No",
+            "property": "PageFilePresent",
+            "note": "Swap on Linux"
+          },
+          {
+            "label": "Mounted at",
+            "value": "E:\\",
+            "property": "Name",
+            "note": "/ or /mnt/… on Linux"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "System volume",
+            "value": "No",
+            "property": "SystemVolume",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Block size",
+            "value": "4 KB",
+            "property": "BlockSize",
+            "systems": "Windows and macOS"
+          },
+          {
+            "label": "Drive letter",
+            "value": "E:",
+            "property": "DriveLetter",
+            "systems": "Windows"
+          },
+          {
+            "label": "Indexed",
+            "value": "Yes",
+            "property": "IndexingEnabled",
+            "systems": "Windows"
+          },
+          {
+            "label": "Compressed",
+            "value": "No",
+            "property": "Compressed",
+            "systems": "Windows"
+          },
+          {
+            "label": "Mounts itself",
+            "value": "Yes",
+            "property": "Automount",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "net",
+    "group": "Network",
+    "glyph": "wifi",
+    "name": "Adapters",
+    "summary": "3",
+    "source": "Win32_NetworkAdapter",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "Intel I225-V",
+        "shared": [
+          {
+            "label": "Connection",
+            "value": "Ethernet",
+            "property": "NetConnectionId"
+          },
+          {
+            "label": "State",
+            "value": "Connected",
+            "property": "NetConnectionStatus"
+          },
+          {
+            "label": "Speed",
+            "value": "2.5 Gb/s",
+            "property": "Speed"
+          },
+          {
+            "label": "Type",
+            "value": "Ethernet 802.3",
+            "property": "AdapterType"
+          },
+          {
+            "label": "Hardware address",
+            "value": "02:00:00:00:00:01",
+            "property": "MacAddress",
+            "isPrivate": true
+          },
+          {
+            "label": "Physical",
+            "value": "Yes",
+            "property": "PhysicalAdapter"
+          },
+          {
+            "label": "Enabled",
+            "value": "Yes",
+            "property": "NetEnabled"
+          },
+          {
+            "label": "Interface index",
+            "value": "12",
+            "property": "InterfaceIndex"
+          },
+          {
+            "label": "Driver",
+            "value": "e2fexpress",
+            "property": "ServiceName"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Maker",
+            "value": "Intel",
+            "property": "Manufacturer",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Product",
+            "value": "Intel I225-V",
+            "property": "ProductName",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Last reset",
+            "value": "20 Dec 2026, 10:14",
+            "property": "TimeOfLastReset",
+            "systems": "Windows"
+          },
+          {
+            "label": "Identifier",
+            "value": "00000000-0000-0000-0000-000000000001",
+            "property": "Guid",
+            "isPrivate": true,
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "Intel Wi-Fi 6E AX210",
+        "shared": [
+          {
+            "label": "Connection",
+            "value": "Wi-Fi",
+            "property": "NetConnectionId"
+          },
+          {
+            "label": "State",
+            "value": "Disconnected",
+            "property": "NetConnectionStatus"
+          },
+          {
+            "label": "Type",
+            "value": "Ethernet 802.3",
+            "property": "AdapterType"
+          },
+          {
+            "label": "Hardware address",
+            "value": "02:00:00:00:00:01",
+            "property": "MacAddress",
+            "isPrivate": true
+          },
+          {
+            "label": "Physical",
+            "value": "Yes",
+            "property": "PhysicalAdapter"
+          },
+          {
+            "label": "Enabled",
+            "value": "Yes",
+            "property": "NetEnabled"
+          },
+          {
+            "label": "Interface index",
+            "value": "7",
+            "property": "InterfaceIndex"
+          },
+          {
+            "label": "Driver",
+            "value": "Netwtw14",
+            "property": "ServiceName"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Maker",
+            "value": "Intel",
+            "property": "Manufacturer",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Product",
+            "value": "Intel Wi-Fi 6E AX210",
+            "property": "ProductName",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Last reset",
+            "value": "20 Dec 2026, 10:14",
+            "property": "TimeOfLastReset",
+            "systems": "Windows"
+          },
+          {
+            "label": "Identifier",
+            "value": "00000000-0000-0000-0000-000000000001",
+            "property": "Guid",
+            "isPrivate": true,
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "WAN Miniport (IP)",
+        "shared": [
+          {
+            "label": "Physical",
+            "value": "No",
+            "property": "PhysicalAdapter"
+          }
+        ],
+        "systemOnly": []
+      }
+    ]
+  },
+  {
+    "id": "ip",
+    "group": "Network",
+    "glyph": "router",
+    "name": "Addresses",
+    "summary": "1",
+    "source": "Win32_NetworkAdapterConfiguration",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "Intel I225-V",
+        "shared": [
+          {
+            "label": "Interface index",
+            "value": "12",
+            "property": "InterfaceIndex"
+          },
+          {
+            "label": "Address",
+            "value": "192.168.1.20",
+            "property": "IPAddress"
+          },
+          {
+            "label": "Subnet",
+            "value": "255.255.255.0",
+            "property": "IPSubnet"
+          },
+          {
+            "label": "Gateway",
+            "value": "192.168.1.1",
+            "property": "DefaultIPGateway"
+          },
+          {
+            "label": "Name servers",
+            "value": "192.168.1.1, 1.1.1.1",
+            "property": "DnsServerSearchOrder"
+          },
+          {
+            "label": "Search domains",
+            "value": "lan",
+            "property": "DnsDomainSuffixSearchOrder"
+          },
+          {
+            "label": "Network name",
+            "value": "workstation-01",
+            "property": "DnsHostName"
+          },
+          {
+            "label": "Packet size (MTU)",
+            "value": "1,500",
+            "property": "Mtu"
+          },
+          {
+            "label": "Time to live",
+            "value": "128",
+            "property": "DefaultTtl"
+          },
+          {
+            "label": "In use",
+            "value": "Yes",
+            "property": "IPEnabled"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "DHCP",
+            "value": "On",
+            "property": "DhcpEnabled",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "DHCP server",
+            "value": "192.168.1.1",
+            "property": "DhcpServer",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Lease ends",
+            "value": "24 Dec 2026, 10:14",
+            "property": "DhcpLeaseExpires",
+            "systems": "Windows"
+          },
+          {
+            "label": "NetBIOS over TCP/IP",
+            "value": "Default",
+            "property": "TcpipNetbiosOptions",
+            "systems": "Windows"
+          },
+          {
+            "label": "WINS lookup",
+            "value": "Off",
+            "property": "WinsEnableLMHostsLookup",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mon",
+    "group": "Peripherals",
+    "glyph": "display",
+    "name": "Displays",
+    "summary": "2",
+    "source": "Win32_DesktopMonitor",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "LG ULTRAGEAR",
+        "shared": [
+          {
+            "label": "Maker",
+            "value": "LG",
+            "property": "MonitorManufacturer"
+          },
+          {
+            "label": "Type",
+            "value": "LG ULTRAGEAR",
+            "property": "MonitorType"
+          },
+          {
+            "label": "Reported width",
+            "value": "3,840 px",
+            "property": "ScreenWidth"
+          },
+          {
+            "label": "Reported height",
+            "value": "2,160 px",
+            "property": "ScreenHeight"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Pixels per inch",
+            "value": "144",
+            "property": "PixelsPerXLogicalInch",
+            "systems": "Windows"
+          },
+          {
+            "label": "Availability",
+            "value": "Running",
+            "property": "Availability",
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "DELL U2720Q",
+        "shared": [
+          {
+            "label": "Maker",
+            "value": "Dell",
+            "property": "MonitorManufacturer"
+          },
+          {
+            "label": "Type",
+            "value": "DELL U2720Q",
+            "property": "MonitorType"
+          },
+          {
+            "label": "Reported width",
+            "value": "2,560 px",
+            "property": "ScreenWidth"
+          },
+          {
+            "label": "Reported height",
+            "value": "1,440 px",
+            "property": "ScreenHeight"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Pixels per inch",
+            "value": "96",
+            "property": "PixelsPerXLogicalInch",
+            "systems": "Windows"
+          },
+          {
+            "label": "Availability",
+            "value": "Running",
+            "property": "Availability",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prn",
+    "group": "Peripherals",
+    "glyph": "print",
+    "name": "Printers",
+    "summary": "1",
+    "source": "Win32_Printer",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "Office printer",
+        "shared": [
+          {
+            "label": "Driver",
+            "value": "Microsoft IPP Class Driver",
+            "property": "DriverName"
+          },
+          {
+            "label": "Port",
+            "value": "WSD-1",
+            "property": "PortName"
+          },
+          {
+            "label": "State",
+            "value": "Idle",
+            "property": "PrinterStatus"
+          },
+          {
+            "label": "Default",
+            "value": "Yes",
+            "property": "Default"
+          },
+          {
+            "label": "Network",
+            "value": "Yes",
+            "property": "Network"
+          },
+          {
+            "label": "Shared",
+            "value": "No",
+            "property": "Shared"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Resolution",
+            "value": "600 × 600",
+            "property": "HorizontalResolution, VerticalResolution",
+            "systems": "Windows"
+          },
+          {
+            "label": "Duplex messages",
+            "value": "On",
+            "property": "EnableBidi",
+            "systems": "Windows"
+          },
+          {
+            "label": "Works offline",
+            "value": "No",
+            "property": "WorkOffline",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snd",
+    "group": "Peripherals",
+    "glyph": "speaker",
+    "name": "Sound",
+    "summary": "2",
+    "source": "Win32_SoundDevice",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "Realtek USB Audio",
+        "shared": [
+          {
+            "label": "Maker",
+            "value": "Realtek",
+            "property": "Manufacturer"
+          },
+          {
+            "label": "Product",
+            "value": "Realtek USB Audio",
+            "property": "ProductName"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Description",
+            "value": "Realtek USB Audio",
+            "property": "Description",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Status",
+            "value": "OK",
+            "property": "Status",
+            "systems": "Windows"
+          }
+        ]
+      },
+      {
+        "name": "NVIDIA High Definition Audio",
+        "shared": [
+          {
+            "label": "Maker",
+            "value": "NVIDIA",
+            "property": "Manufacturer"
+          },
+          {
+            "label": "Product",
+            "value": "NVIDIA High Definition Audio",
+            "property": "ProductName"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Description",
+            "value": "NVIDIA High Definition Audio",
+            "property": "Description",
+            "systems": "Windows and Linux"
+          },
+          {
+            "label": "Status",
+            "value": "OK",
+            "property": "Status",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "temp",
+    "group": "Sensors",
+    "glyph": "thermometer",
+    "name": "Temperatures",
+    "summary": "Admin",
+    "source": "MSAcpi_ThermalZoneTemperature",
+    "state": "Locked",
+    "message": "The system shows this to administrators only.",
+    "items": []
+  },
+  {
+    "id": "fan",
+    "group": "Sensors",
+    "glyph": "fan",
+    "name": "Fans",
+    "summary": "None",
+    "source": "Win32_Fan",
+    "state": "Empty",
+    "message": "The system lists no fans. Many boards don’t report them.",
+    "items": []
+  },
+  {
+    "id": "bat",
+    "group": "Sensors",
+    "glyph": "battery",
+    "name": "Batteries",
+    "summary": "None",
+    "source": "Win32_Battery",
+    "state": "Empty",
+    "message": "This computer has no battery.",
+    "items": []
+  },
+  {
+    "id": "os",
+    "group": "System",
+    "glyph": "window",
+    "name": "Operating system",
+    "summary": "11 Pro",
+    "source": "Win32_OperatingSystem",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "Windows 11 Pro",
+        "shared": [
+          {
+            "label": "Version",
+            "value": "10.0.26100",
+            "property": "Version"
+          },
+          {
+            "label": "Build",
+            "value": "26100",
+            "property": "BuildNumber"
+          },
+          {
+            "label": "Architecture",
+            "value": "64-bit",
+            "property": "OSArchitecture"
+          },
+          {
+            "label": "Started",
+            "value": "20 Dec 2026, 10:14",
+            "property": "LastBootUpTime"
+          },
+          {
+            "label": "Processes",
+            "value": "312",
+            "property": "NumberOfProcesses"
+          },
+          {
+            "label": "Language region",
+            "value": "0409",
+            "property": "Locale"
+          },
+          {
+            "label": "Memory",
+            "value": "31.2 GB",
+            "property": "TotalVisibleMemorySize"
+          },
+          {
+            "label": "Memory free",
+            "value": "14.7 GB",
+            "property": "FreePhysicalMemory"
+          },
+          {
+            "label": "Page file",
+            "value": "4.8 GB",
+            "property": "SizeStoredInPagingFiles",
+            "note": "Swap on Linux and macOS"
+          },
+          {
+            "label": "Page file free",
+            "value": "4.1 GB",
+            "property": "FreeSpaceInPagingFiles",
+            "note": "Swap on Linux and macOS"
+          },
+          {
+            "label": "Virtual memory",
+            "value": "36 GB",
+            "property": "TotalVirtualMemorySize"
+          },
+          {
+            "label": "Virtual memory free",
+            "value": "16.2 GB",
+            "property": "FreeVirtualMemory"
+          }
+        ],
+        "systemOnly": [
+          {
+            "label": "Boot device",
+            "value": "\\Device\\HarddiskVolume1",
+            "property": "BootDevice",
+            "systems": "Windows and macOS"
+          },
+          {
+            "label": "Installed",
+            "value": "3 Feb 2026",
+            "property": "InstallDate",
+            "systems": "Windows"
+          },
+          {
+            "label": "Windows folder",
+            "value": "C:\\Windows",
+            "property": "WindowsDirectory",
+            "systems": "Windows"
+          },
+          {
+            "label": "Edition number",
+            "value": "48",
+            "property": "OperatingSystemSku",
+            "systems": "Windows"
+          },
+          {
+            "label": "Languages",
+            "value": "en-US",
+            "property": "MuiLanguages",
+            "systems": "Windows"
+          },
+          {
+            "label": "Data execution prevention",
+            "value": "On for Windows",
+            "property": "DataExecutionPreventionSupportPolicy",
+            "systems": "Windows"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tz",
+    "group": "System",
+    "glyph": "globe",
+    "name": "Time zone",
+    "summary": "UTC−6",
+    "source": "Win32_TimeZone",
+    "state": "Complete",
+    "message": "",
+    "items": [
+      {
+        "name": "Central Standard Time",
+        "shared": [
+          {
+            "label": "Standard name",
+            "value": "Central Standard Time",
+            "property": "StandardName",
+            "note": "/etc/localtime elsewhere"
+          },
+          {
+            "label": "Summer name",
+            "value": "Central Daylight Time",
+            "property": "DaylightName"
+          },
+          {
+            "label": "Offset",
+            "value": "−360 min",
+            "property": "Bias"
+          },
+          {
+            "label": "Summer offset",
+            "value": "−60 min",
+            "property": "DaylightBias"
+          },
+          {
+            "label": "Summer starts",
+            "value": "Second Sunday in March",
+            "property": "DaylightMonth, DaylightDay, DaylightDayOfWeek"
+          },
+          {
+            "label": "Summer ends",
+            "value": "First Sunday in November",
+            "property": "StandardMonth, StandardDay, StandardDayOfWeek"
+          }
+        ],
+        "systemOnly": []
+      }
+    ]
+  }
+]

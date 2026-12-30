@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <DesignSystemPackageVersion>0.12.0-alpha</DesignSystemPackageVersion>
+    <RootNamespace>Vaporsoft.Miru</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AnalysisLevel>10.0-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Vaporsoft.Akira" />
+    <InternalsVisibleTo Include="Miru.Tests" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>DesignSystemPackageVersion</_Parameter1>
+      <_Parameter2>$(DesignSystemPackageVersion)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Labs.Notifications" Version="12.2.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Vaporsoft.DesignSystem.Avalonia" Version="[$(DesignSystemPackageVersion)]" />
+    <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556" PrivateAssets="all" />
+    <AdditionalFiles Include="..\stylecop.json" Link="stylecop.json" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AkiraPackageVersion>1.0.0-beta.4</AkiraPackageVersion>
+    <AkiraSourceCommit>919e3d1a0f1d868b0823b164a7a85a1d94475673</AkiraSourceCommit>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vaporsoft.Akira" Version="[$(AkiraPackageVersion)]" />
+    <PackageReference Include="Vaporsoft.Akira.Windows" Version="[$(AkiraPackageVersion)]" />
+    <PackageReference Include="Vaporsoft.Akira.Linux" Version="[$(AkiraPackageVersion)]" />
+    <PackageReference Include="Vaporsoft.Akira.MacOS" Version="[$(AkiraPackageVersion)]" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+<Panel xmlns="https://github.com/avaloniaui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       xmlns:vs="urn:vaporsoft"
+       xmlns:v="using:Vaporsoft.Miru.Views"
+       xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+       x:Class="Vaporsoft.Miru.Views.ReadingStamp"
+       x:DataType="vm:LiveReadings">
+  <Panel IsVisible="{Binding !IsPaused}">
+    <vs:Status Kind="Neutral" Content="Waiting" IsVisible="{Binding ReadAt, Converter={x:Static ObjectConverters.IsNull}}"/>
+    <vs:Status Kind="Ok" IsVisible="{Binding ReadAt, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TextBlock Classes="value" Text="{Binding ReadAt, Converter={x:Static v:Converters.Time}}"/>
+    </vs:Status>
+  </Panel>
+  <vs:Status Kind="Neutral" Content="Paused" IsVisible="{Binding IsPaused}"/>
+</Panel>

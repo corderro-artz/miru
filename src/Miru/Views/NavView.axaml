@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="urn:vaporsoft"
+             xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+             x:Class="Vaporsoft.Miru.Views.NavView"
+             x:DataType="vm:NavList" Width="248">
+  <Border Background="{DynamicResource Vs.Brush.Alt}" BorderBrush="{DynamicResource Vs.Brush.Line}" BorderThickness="0,0,1,0">
+    <DockPanel>
+      <vs:SearchField DockPanel.Dock="Top" Margin="12,12,12,4" Text="{Binding Query}" PlaceholderText="{Binding Prompt}" Shortcut="Mod K"/>
+      <vs:EmptyState DockPanel.Dock="Top" Margin="12,8" Title="Nothing found" Message="{Binding Hint}" Kanji="迷" IsVisible="{Binding IsEmpty}"/>
+      <!-- A search can leave the open page out. Then no entry is selected. -->
+      <vs:Sidebar SelectionMode="Single" ItemsSource="{Binding Visible}" SelectedItem="{Binding Selected}"
+                  IconBinding="{Binding Glyph}" TitleBinding="{Binding Name}" DetailBinding="{Binding SidebarDetail}" GroupBinding="{Binding Group}"/>
+    </DockPanel>
+  </Border>
+</UserControl>

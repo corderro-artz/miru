@@ -1,0 +1,54 @@
+<vs:AppWindow xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:vs="urn:vaporsoft"
+              xmlns:m="using:Vaporsoft.Miru.Models"
+              xmlns:v="using:Vaporsoft.Miru.Views"
+              xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+              x:Class="Vaporsoft.Miru.Views.MainWindow"
+              x:DataType="vm:MainViewModel"
+              Look="System" PageCornerRadius="0" Title="Miru" Subtitle="VS-MI-01" Mark="見"
+              Width="1440" Height="920" MinWidth="1280" MinHeight="720" WindowStartupLocation="CenterScreen">
+
+  <vs:AppWindow.DataTemplates>
+    <DataTemplate DataType="vm:OverviewViewModel"><v:OverviewView/></DataTemplate>
+    <DataTemplate DataType="vm:HardwareViewModel"><v:HardwareView/></DataTemplate>
+    <DataTemplate DataType="vm:ProcessesViewModel"><v:ProcessesView/></DataTemplate>
+    <DataTemplate DataType="vm:SnapshotsViewModel"><v:SnapshotsView/></DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel"><v:SettingsView/></DataTemplate>
+  </vs:AppWindow.DataTemplates>
+
+  <vs:AppWindow.Tools>
+    <vs:ViewSwitcher ItemsSource="{x:Static vm:MainViewModel.PageNames}" SelectedIndex="{Binding PageIndex, Mode=TwoWay}" AutomationProperties.Name="Miru pages"/>
+    <Panel>
+      <Button Classes="vs-k" AutomationProperties.Name="Alerts" ToolTip.Tip="Alerts">
+        <vs:Icon Kind="bell" Size="16"/>
+        <Button.Flyout>
+          <Flyout Placement="BottomEdgeAlignedRight"><v:AlertsView/></Flyout>
+        </Button.Flyout>
+      </Button>
+      <Border Background="{DynamicResource Vs.Brush.CarmineFill}" Width="8" Height="8" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="4"
+              IsVisible="{Binding NewAlerts}" IsHitTestVisible="False"/>
+    </Panel>
+    <Button Classes="vs-k" Click="OnThemeClick" AutomationProperties.Name="Change between light and dark" ToolTip.Tip="Light or dark">
+      <vs:Icon Kind="circle-half" Size="16"/>
+    </Button>
+  </vs:AppWindow.Tools>
+
+  <vs:AppWindow.StatusBar>
+    <vs:StatusBar End="{x:Static m:Display.Rights}">
+      <Panel>
+        <Panel IsVisible="{Binding !Live.IsPaused}">
+          <vs:Status Kind="Ok" IsVisible="{Binding Live.HasLoad}" Content="{Binding Reader.LoadPace, StringFormat='Reading the load {0}'}"/>
+          <Panel IsVisible="{Binding !Live.HasLoad}">
+            <vs:Status Kind="Neutral" IsVisible="{Binding Live.ReadAt, Converter={x:Static ObjectConverters.IsNull}}" Content="Waiting for first reading"/>
+            <vs:Status Kind="Neutral" IsVisible="{Binding Live.ReadAt, Converter={x:Static ObjectConverters.IsNotNull}}" Content="Load not reported"/>
+          </Panel>
+        </Panel>
+        <vs:Status Kind="Neutral" IsVisible="{Binding Live.IsPaused}" Content="Paused"/>
+      </Panel>
+      <TextBlock Text="{Binding Live.ReadAt, Converter={x:Static v:Converters.ReadAt}}" IsVisible="{Binding Live.ReadAt, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+    </vs:StatusBar>
+  </vs:AppWindow.StatusBar>
+
+  <ContentControl Content="{Binding Page}"/>
+</vs:AppWindow>

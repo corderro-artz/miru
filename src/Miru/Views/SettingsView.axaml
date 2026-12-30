@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vs="urn:vaporsoft"
+             xmlns:s="using:Vaporsoft.Miru.ViewModels.Settings"
+             xmlns:v="using:Vaporsoft.Miru.Views"
+             xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+             x:Class="Vaporsoft.Miru.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+
+  <!-- A section adds the room of a row to what comes from data. The rows here have their own. -->
+  <UserControl.Styles>
+    <Style Selector="vs|Section ContentControl.row"><Setter Property="Padding" Value="0"/></Style>
+  </UserControl.Styles>
+
+  <!-- One template for each kind of setting. -->
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="s:SwitchSetting">
+      <vs:SettingsRow Title="{Binding Title}" Help="{Binding Help}"><ToggleSwitch IsChecked="{Binding IsOn}" AutomationProperties.Name="{Binding Title}"/></vs:SettingsRow>
+    </DataTemplate>
+    <DataTemplate DataType="s:ChoiceSetting">
+      <vs:SettingsRow Title="{Binding Title}" Help="{Binding Help}"><ComboBox Width="176" AutomationProperties.Name="{Binding Title}" ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}"/></vs:SettingsRow>
+    </DataTemplate>
+    <DataTemplate DataType="s:LimitSetting">
+      <vs:SettingsRow Title="{Binding Title}" Help="{Binding Help}">
+        <ComboBox Width="96" ItemsSource="{Binding Options}" SelectedItem="{Binding Limit}" IsEnabled="{Binding IsOn}" AutomationProperties.Name="{Binding Title, StringFormat='{}{0}: limit'}">
+          <ComboBox.ItemTemplate><DataTemplate x:DataType="x:Int32"><TextBlock Text="{Binding StringFormat='{}{0}%'}"/></DataTemplate></ComboBox.ItemTemplate>
+        </ComboBox>
+        <ToggleSwitch IsChecked="{Binding IsOn}" AutomationProperties.Name="{Binding Title}"/>
+      </vs:SettingsRow>
+    </DataTemplate>
+    <DataTemplate DataType="s:ThemeSetting">
+      <vs:SettingsRow Title="{Binding Title}" Help="{Binding Help}">
+        <vs:Segments AutomationProperties.Name="{Binding Title}" ItemsSource="{Binding Options}" IconBinding="{Binding Glyph}" TitleBinding="{Binding Name}" SelectedValueBinding="{Binding Name, DataType=s:ThemeOption}" SelectedValue="{Binding Selected}"/>
+      </vs:SettingsRow>
+    </DataTemplate>
+    <DataTemplate DataType="s:FolderSetting">
+      <vs:SettingsRow Title="{Binding Title}" Help="{Binding Name}">
+        <Button Classes="small" vs:Icon.Lead="folder-open" Content="Open" Click="OnOpenFolderClick"/>
+        <Button Classes="small" Content="Choose another" Click="OnChooseFolderClick"/>
+      </vs:SettingsRow>
+    </DataTemplate>
+    <DataTemplate DataType="s:FactSetting">
+      <vs:SettingsRow Title="{Binding Title}" Help="{Binding Help}" MinHeight="48"><TextBlock Classes="value" MaxWidth="260" Text="{Binding Value}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/></vs:SettingsRow>
+    </DataTemplate>
+    <DataTemplate DataType="s:ReadingSetting">
+      <vs:SettingsRow Title="{Binding Title}" Help="{Binding Help}" IsExpanded="{Binding IsOpen}">
+        <TextBlock Classes="value soft" Text="{Binding Count}"/>
+        <ComboBox Width="176" ItemsSource="{Binding Intervals}" SelectedItem="{Binding Interval}" IsEnabled="{Binding IsRead}" AutomationProperties.Name="{Binding Title, StringFormat='{}{0}: how often'}"/>
+        <CheckBox IsChecked="{Binding IsOn}" AutomationProperties.Name="{Binding Title, StringFormat='{}{0}: read all types'}"/>
+        <vs:SettingsRow.Details>
+          <ItemsControl ItemsSource="{Binding Types}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" RowSpacing="8" ColumnSpacing="16"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="s:ReadingType"><CheckBox IsChecked="{Binding IsOn}" Content="{Binding Name}"/></DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </vs:SettingsRow.Details>
+      </vs:SettingsRow>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Grid ColumnDefinitions="Auto,*">
+    <v:NavView DataContext="{Binding Nav}"/>
+    <ContentControl Grid.Column="1" Content="{Binding Nav.Current}">
+      <ContentControl.ContentTemplate>
+        <DataTemplate DataType="s:SettingsPage">
+          <vs:AppPage Kanji="器" Number="05" Path="{Binding Group, StringFormat='Miru / Settings / {0}'}" DocumentId="{Binding DocumentId}" Title="{Binding Name}">
+            <vs:AppPage.Actions>
+              <Button Classes="small" vs:Icon.Lead="undo" Content="Reset this page" Click="OnResetClick" IsVisible="{Binding CanReset}"/>
+            </vs:AppPage.Actions>
+            <TextBlock Classes="soft" Text="{Binding Help}" TextWrapping="Wrap"/>
+            <ItemsControl ItemsSource="{Binding Sections}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="32"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="s:SettingsSection">
+                  <vs:Section Number="{Binding Number}" Title="{Binding Title}" Note="{Binding Help}" ItemsSource="{Binding Settings}"/>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </vs:AppPage>
+        </DataTemplate>
+      </ContentControl.ContentTemplate>
+    </ContentControl>
+  </Grid>
+</UserControl>
