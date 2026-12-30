@@ -16,6 +16,10 @@ import version
 
 OUTPUT = ROOT / "artifacts"
 
+# Ad-hoc signing supports local execution, without Developer ID or notarization. It needs no time
+# from Apple's server, and asking for one makes a build fail when that server or the clock is off.
+SIGN = ("codesign", "--force", "--timestamp=none", "--sign", "-")
+
 RIDS = ("win-x64", "linux-x64", "osx-x64", "osx-arm64")
 
 
@@ -36,13 +40,12 @@ def bundle(app, app_version):
     plist = contents / "Info.plist"
     plist.write_bytes(plistlib.dumps(info))
     subprocess.run(["plutil", "-lint", plist], check=True)
-    # Ad-hoc signing supports local execution, without Developer ID or notarization.
     # macOS counts every file beside the executable as code, the .NET assemblies too, so each
     # needs a signature before the app does. The executable itself gets the one of the app.
     for file in (contents / "MacOS").rglob("*"):
         if file.is_file() and file.name != info["CFBundleExecutable"]:
-            subprocess.run(["codesign", "--force", "--sign", "-", file], check=True)
-    subprocess.run(["codesign", "--force", "--sign", "-", app], check=True)
+            subprocess.run([*SIGN, file], check=True)
+    subprocess.run([*SIGN, app], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
 
 
