@@ -37,9 +37,11 @@ def bundle(app, app_version):
     plist.write_bytes(plistlib.dumps(info))
     subprocess.run(["plutil", "-lint", plist], check=True)
     # Ad-hoc signing supports local execution, without Developer ID or notarization.
-    for binary in (contents / "MacOS").rglob("*"):
-        if binary.suffix == ".dylib" or binary.name == "createdump":
-            subprocess.run(["codesign", "--force", "--sign", "-", binary], check=True)
+    # macOS counts every file beside the executable as code, the .NET assemblies too, so each
+    # needs a signature before the app does. The executable itself gets the one of the app.
+    for file in (contents / "MacOS").rglob("*"):
+        if file.is_file() and file.name != info["CFBundleExecutable"]:
+            subprocess.run(["codesign", "--force", "--sign", "-", file], check=True)
     subprocess.run(["codesign", "--force", "--sign", "-", app], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
 
