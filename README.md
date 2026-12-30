@@ -2,7 +2,7 @@
 
 A desktop app that shows what is in a computer: its hardware, its load and its processes. It runs on Windows, Linux and macOS, and it is built with [Avalonia](https://avaloniaui.net) on the [Vaporsoft design system](https://github.com/vaporsoft-dev/design-system).
 
-The [Akira library](https://github.com/corderro-artz/akira) reads the values. A value that the system does not give is left out, and the app says why. Nothing leaves the computer.
+The [Akira library](https://github.com/vaporsoft-dev/akira) reads the values. A value that the system does not give is left out, and the app says why. Nothing leaves the computer.
 
 ## Run it
 
@@ -26,7 +26,7 @@ dotnet build Miru.slnx -c Release -warnaserror -p:RestoreAdditionalProjectSource
 dotnet test Miru.slnx -c Release --no-build
 ```
 
-Miru uses Vaporsoft.DesignSystem.Avalonia 0.12.0-alpha from NuGet. The four Akira packages are pinned to 1.0.0-beta.4. The script builds them from [the merged Akira commit](https://github.com/corderro-artz/akira/commit/919e3d1a0f1d868b0823b164a7a85a1d94475673) in a local feed. Set `NUGET_PACKAGES` to a fresh directory for the build. The app displays its own version, Akira and the design system under Settings > About.
+Miru uses Vaporsoft.DesignSystem.Avalonia 0.12.0-alpha from NuGet. The four Akira packages are pinned to 1.0.0-beta.4. The script builds them from [the merged Akira commit](https://github.com/vaporsoft-dev/akira/commit/919e3d1a0f1d868b0823b164a7a85a1d94475673) in a local feed. Set `NUGET_PACKAGES` to a fresh directory for the build. The app displays its own version, Akira and the design system under Settings > About.
 
 ## Settings and snapshots
 

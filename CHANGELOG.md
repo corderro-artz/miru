@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1-alpha
+
+- Build the Akira packages from the library's new home, `vaporsoft-dev/akira`, at the same commit.
+
 ## 0.1.0-alpha
 
 - Introduce Miru for Windows, Linux and macOS. View live load, hardware, processes, alerts and snapshots in light and dark themes.
