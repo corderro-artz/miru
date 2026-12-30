@@ -49,11 +49,13 @@ internal sealed class RunningInstance : IDisposable
         var stop = _stop.Token;
         try
         {
+            // One pipe for every request. With a new one each time, a Miru that asked just as the old one closed was lost.
+            await using var pipe = new NamedPipeServerStream(_name, PipeDirection.Out, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
             while (true)
             {
-                await using var pipe = new NamedPipeServerStream(_name, PipeDirection.Out, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
                 await pipe.WaitForConnectionAsync(stop);
                 show();
+                pipe.Disconnect();
             }
         }
         catch (OperationCanceledException)
