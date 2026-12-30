@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Miru
+Comment=View hardware, system load and processes
+Exec=Miru
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+X-GNOME-UsesNotifications=true

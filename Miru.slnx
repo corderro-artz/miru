@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Miru/Miru.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Miru.Tests/Miru.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -39,10 +39,89 @@ jobs:
             python scripts/version.py
           fi
 
+  desktop:
+    needs: version
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64 }
+          - { os: ubuntu-latest, rid: linux-x64 }
+          - { os: macos-15-intel, rid: osx-x64 }
+          - { os: macos-15, rid: osx-arm64 }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Use an isolated package cache
+        shell: bash
+        run: echo "NUGET_PACKAGES=$RUNNER_TEMP/miru-nuget" >> "$GITHUB_ENV"
+      - name: Pack the pinned Akira library
+        run: python scripts/prepare_akira.py
+      - name: Build and test Miru
+        shell: bash
+        run: |
+          dotnet build Miru.slnx -c Release -warnaserror -p:RestoreAdditionalProjectSources="$GITHUB_WORKSPACE/artifacts/feed"
+          dotnet test Miru.slnx -c Release --no-build
+      - name: Package desktop app
+        shell: bash
+        run: |
+          args=()
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            args+=(--tag "$GITHUB_REF_NAME")
+          fi
+          python packaging/package.py ${{ matrix.rid }} --feed artifacts/feed "${args[@]}"
+      - name: Check extracted desktop startup and restart
+        shell: bash
+        run: |
+          archive=(artifacts/Miru-*-${{ matrix.rid }}.*)
+          [[ ${#archive[@]} == 1 ]]
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run -a python packaging/smoke.py "${archive[0]}"
+          else
+            python packaging/smoke.py "${archive[0]}"
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Miru-${{ matrix.rid }}
+          path: artifacts/Miru-*-${{ matrix.rid }}.*
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    needs: [version, desktop]
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Attach all four archives to the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --pattern 'Miru-*' --dir assets
+          files=(assets/Miru-*/Miru-*)
+          [[ ${#files[@]} == 4 ]]
+          gh release upload "$GITHUB_REF_NAME" "${files[@]}"
+
   ci:
-    needs: [version]
+    needs: [version, desktop, release]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require all checks
-        run: '[[ "${{ needs.version.result }}" == success ]]'
+      - name: Check all jobs
+        run: |
+          [[ "${{ needs.version.result }}" == success && "${{ needs.desktop.result }}" == success ]]
+          if [[ "$GITHUB_EVENT_NAME" == release ]]; then
+            [[ "${{ needs.release.result }}" == success ]]
+          fi

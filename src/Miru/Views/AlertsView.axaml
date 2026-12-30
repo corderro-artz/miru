@@ -1,0 +1,10 @@
+<vs:NotificationList xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:vs="urn:vaporsoft"
+                     xmlns:v="using:Vaporsoft.Miru.Views"
+                     xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+                     x:Class="Vaporsoft.Miru.Views.AlertsView"
+                     x:DataType="vm:MainViewModel" Width="360" MaxHeight="520"
+                     Title="Alerts" AutomationProperties.Name="Miru alerts" ItemsSource="{Binding Alerts}" EmptyText="No alerts yet. Adjust notifications in Settings under Alerts."
+                     TitleBinding="{Binding Title}" MessageBinding="{Binding Detail}" KindBinding="{Binding Kind}" IsReadBinding="{Binding IsRead}"
+                     TimeBinding="{Binding At, Converter={x:Static v:Converters.DayAndTime}}"/>

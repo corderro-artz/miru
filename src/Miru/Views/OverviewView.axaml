@@ -1,0 +1,124 @@
+<vs:AppPage xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft"
+            xmlns:m="using:Vaporsoft.Miru.Models"
+            xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+            x:Class="Vaporsoft.Miru.Views.OverviewView"
+            x:DataType="vm:OverviewViewModel" Fill="True"
+            Kanji="観" Number="01" Path="Miru / Overview" DocumentId="MI-OV-01"
+            Title="{Binding $parent[Window].((vm:MainViewModel)DataContext).Name}">
+  <vs:AppPage.Resources>
+    <Grid x:Key="InventoryPane" RowDefinitions="34,*" RowSpacing="10">
+      <DockPanel HorizontalSpacing="12">
+        <vs:ItemNavigator DockPanel.Dock="Right" ItemCount="{Binding DevicePages.PageCount}" SelectedIndex="{Binding DevicePages.SelectedIndex, Mode=TwoWay}"
+                          IsVisible="{Binding DevicePages.HasPages}" AutomationProperties.Name="Device pages" VerticalAlignment="Center" ToolTip.Tip="Device inventory pages"/>
+        <vs:Caption Number="01" Title="Device inventory" VerticalAlignment="Center" ToolTip.Tip="Open Hardware for every reported field."/>
+      </DockPanel>
+      <Grid Grid.Row="1" Name="DeviceArea" AutomationProperties.Name="Device inventory cards">
+        <ItemsControl ItemsSource="{Binding DevicePages.Items}" VerticalAlignment="Top" Margin="0,0,0,2">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><vs:CardPanel MinCardWidth="248" Spacing="12" LineSpacing="12"/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="vm:HardwarePage">
+              <Border Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="{DynamicResource Vs.Radius.None}" Height="210" Padding="{DynamicResource Vs.Space.3.Thickness}" AutomationProperties.Name="{Binding Name}">
+                <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="4">
+                  <DockPanel HorizontalSpacing="6">
+                    <TextBlock DockPanel.Dock="Right" Classes="note" Text="Incomplete" IsVisible="{Binding HasGap}"
+                               AutomationProperties.Name="Incomplete reading" ToolTip.Tip="Some device values could not be read."/>
+                    <vs:Icon Kind="{Binding Glyph}" Size="16" Foreground="{DynamicResource Vs.Brush.Carmine}"/>
+                    <TextBlock Classes="key" vs:Capitals.Text="{Binding Name}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                  </DockPanel>
+                  <TextBlock Grid.Row="1" Classes="h3" Text="{Binding CardTitle}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                  <StackPanel Grid.Row="2" Spacing="4" VerticalAlignment="Top">
+                    <ItemsControl ItemsSource="{Binding CardFacts}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="vm:ValueRow">
+                          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="0,1">
+                            <TextBlock Classes="mono small soft" Text="{Binding Name}"/>
+                            <TextBlock Grid.Column="1" Classes="value" Text="{Binding Value}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True" HorizontalAlignment="Right"/>
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Classes="note" Text="{Binding Kind.Message}" IsVisible="{Binding !HasValues}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                  </StackPanel>
+                  <vs:ItemNavigator Grid.Row="3" ItemCount="{Binding Parts.Count}" SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}" IsVisible="{Binding HasInventory}" AutomationProperties.Name="{Binding Name, StringFormat='Choose a device in {0}'}"/>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Grid>
+    </Grid>
+    <Grid x:Key="LoadPane" RowDefinitions="Auto,*" RowSpacing="12">
+      <vs:Caption Number="02" Title="Load, last 60 seconds"/>
+      <Border Grid.Row="1" Background="{DynamicResource Vs.Brush.Panel}" BorderBrush="{DynamicResource Vs.Brush.LineStrong}" BorderThickness="1" CornerRadius="{DynamicResource Vs.Radius.None}" Padding="{DynamicResource Vs.Space.4.Thickness}">
+        <Grid>
+          <vs:LineChart Height="NaN" VerticalAlignment="Stretch" Capacity="61" Minimum="0" Maximum="100" Labels="-60 s, -30 s, now" Format="{}{0:0}%" AutomationProperties.Name="Processor and memory in the last minute">
+            <vs:LineSeries Title="Processor" Values="{Binding Live.ProcessorLine}"/>
+            <vs:LineSeries Title="Memory" Values="{Binding Live.MemoryLine}"/>
+          </vs:LineChart>
+          <Border Background="{DynamicResource Vs.Brush.Panel}" Padding="12" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" IsVisible="{Binding !Live.HasLoad}">
+            <TextBlock Classes="note" Text="No processor or memory load reported yet." TextWrapping="Wrap" TextAlignment="Center"/>
+          </Border>
+        </Grid>
+      </Border>
+    </Grid>
+    <Grid x:Key="VolumesPane" RowDefinitions="34,Auto,*" RowSpacing="8">
+      <DockPanel HorizontalSpacing="12">
+        <vs:ItemNavigator DockPanel.Dock="Right" ItemCount="{Binding VolumePages.PageCount}" SelectedIndex="{Binding VolumePages.SelectedIndex, Mode=TwoWay}"
+                          IsVisible="{Binding VolumePages.HasPages}" AutomationProperties.Name="Volume pages" VerticalAlignment="Center" ToolTip.Tip="Volume usage pages"/>
+        <vs:Caption Number="03" Title="Volumes" VerticalAlignment="Center"/>
+      </DockPanel>
+      <DockPanel Grid.Row="1" HorizontalSpacing="10">
+        <TextBlock DockPanel.Dock="Right" Classes="key" vs:Capitals.Text="Space used"/>
+        <TextBlock Classes="note" Text="{Binding SystemDisk, StringFormat='System disk: {0}'}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+      </DockPanel>
+      <Grid Grid.Row="2" Name="VolumeArea" AutomationProperties.Name="Volume rows">
+        <TextBlock Classes="note" Text="{Binding VolumeStatus}" IsVisible="{Binding !Volumes.Count}"/>
+        <ItemsControl ItemsSource="{Binding VolumePages.Items}" IsVisible="{Binding Volumes.Count}" VerticalAlignment="Top">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="8"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="vm:VolumeMeter">
+              <Grid Height="62" RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="4" ColumnSpacing="8">
+                <TextBlock Classes="value" Text="{Binding Volume.Name}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                <TextBlock Classes="value" Grid.Column="1" Padding="0,0,2,0" HorizontalAlignment="Right" Text="{Binding Volume.Used, StringFormat='{}{0}%'}"/>
+                <vs:Meter Grid.Row="1" Grid.ColumnSpan="2" Look="Segments" Count="40" Value="{Binding Volume.Used}" WarnAt="{Binding WarnAt}" AutomationProperties.Name="{Binding Volume.Name}"/>
+                <TextBlock Classes="mono small soft" Grid.Row="2" Text="{Binding Kind}" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+                <TextBlock Classes="mono small soft" Grid.Row="2" Grid.Column="1" Padding="0,0,2,0" HorizontalAlignment="Right" Text="{Binding Volume.Free, StringFormat='{}{0} free'}"/>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Grid>
+    </Grid>
+  </vs:AppPage.Resources>
+
+  <vs:AppPage.Actions>
+    <TextBlock Classes="value soft" Text="{x:Static m:Display.Architecture}"/>
+    <vs:PlatformBadge Platform="{x:Static m:Display.Platform}"/>
+    <vs:Seal Kanji="済" IsVisible="{Binding IsComplete}" AutomationProperties.Name="All enabled types were read" ToolTip.Tip="All enabled types were read" Margin="8,0,0,0"/>
+  </vs:AppPage.Actions>
+
+  <ItemsControl ItemsSource="{Binding Stats}">
+    <ItemsControl.ItemsPanel><ItemsPanelTemplate><vs:CardPanel MinCardWidth="144" Spacing="12" LineSpacing="12"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+    <ItemsControl.ItemTemplate>
+      <DataTemplate DataType="vm:StatTile">
+        <vs:Stat Title="{Binding Label}" Icon="{Binding Glyph}" Value="{Binding Value}" Unit="{Binding Unit}" Padding="12,8">
+          <TextBlock Classes="mono small soft" Text="{Binding Detail}" TextWrapping="Wrap" MaxLines="2" MinHeight="36" TextTrimming="CharacterEllipsis" vs:Trim.Tip="True"/>
+        </vs:Stat>
+      </DataTemplate>
+    </ItemsControl.ItemTemplate>
+  </ItemsControl>
+
+  <Grid x:Name="Deck" RowDefinitions="Auto,*" RowSpacing="4" Background="Transparent">
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,6,0,0" VerticalAlignment="Center">
+      <PipsPager x:Name="Sections" NumberOfPages="3" MaxVisiblePips="3" SelectedPageIndex="{Binding SectionIndex, Mode=TwoWay}"
+                 IsPreviousButtonVisible="False" IsNextButtonVisible="False" AutomationProperties.Name="Overview sections"
+                 AutomationProperties.HelpText="Device inventory, Load, Volumes. Arrow keys or wheel switch sections."/>
+      <TextBlock Classes="mono small soft" Text="{Binding CurrentSection}" MinWidth="132" Padding="0,0,2,0" VerticalAlignment="Center" />
+    </StackPanel>
+    <TransitioningContentControl x:Name="Pane" Grid.Row="1" ClipToBounds="True" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+  </Grid>
+</vs:AppPage>

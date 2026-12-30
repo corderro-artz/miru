@@ -1,0 +1,64 @@
+<vs:AppPage xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vs="urn:vaporsoft"
+            xmlns:v="using:Vaporsoft.Miru.Views"
+            xmlns:vm="using:Vaporsoft.Miru.ViewModels"
+            x:Class="Vaporsoft.Miru.Views.ProcessesView"
+            x:DataType="vm:ProcessesViewModel"
+            Kanji="動" Number="03" Path="Miru / Processes" DocumentId="MI-PR-01" Title="Processes" Fill="True">
+  <vs:AppPage.Actions>
+    <vs:SearchField Width="240" Text="{Binding Query}" PlaceholderText="Filter by name or ID" AutomationProperties.Name="Filter processes" Shortcut="Mod K"/>
+  </vs:AppPage.Actions>
+
+  <!-- The text classes of the design system do not reach text that can be selected. -->
+  <vs:AppPage.Styles>
+    <Style Selector="SelectableTextBlock">
+      <Setter Property="FontFamily" Value="{DynamicResource Vs.Font.Mono}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="LineHeight" Value="18"/>
+    </Style>
+  </vs:AppPage.Styles>
+
+  <Grid ColumnDefinitions="*,Auto">
+    <DockPanel VerticalSpacing="12">
+      <vs:Caption DockPanel.Dock="Top" Number="01" Title="Running processes"><TextBlock Classes="key" vs:Capitals.Text="{Binding Shown}"/></vs:Caption>
+      <TextBlock DockPanel.Dock="Bottom" Classes="note" Text="—  CPU load needs two comparable readings." IsVisible="{Binding HasUnmeasuredLoad}"/>
+      <vs:Table ItemsSource="{Binding Visible}" SelectedItem="{Binding Selected}" EmptyTitle="{Binding EmptyTitle}" EmptyMessage="{Binding EmptyMessage}" AutomationProperties.Name="Processes">
+        <vs:Table.RowMenu>
+          <MenuFlyout>
+            <MenuItem x:DataType="vm:ProcessRow" Header="Copy name" CommandParameter="{Binding Process.Name}" IsEnabled="{Binding Process.Name, Converter={x:Static ObjectConverters.IsNotNull}}" Click="OnCopyClick"/>
+            <MenuItem x:DataType="vm:ProcessRow" Header="Copy ID" CommandParameter="{Binding Process.ProcessId}" Click="OnCopyClick"/>
+            <MenuItem x:DataType="vm:ProcessRow" Header="Copy path" CommandParameter="{Binding Path}" IsEnabled="{Binding Path, Converter={x:Static ObjectConverters.IsNotNull}}" Click="OnCopyClick"/>
+          </MenuFlyout>
+        </vs:Table.RowMenu>
+        <vs:Column Title="Name" Binding="{Binding Process.Name}" Width="*" MinWidth="120"/>
+        <vs:Column Title="ID" Binding="{Binding Process.ProcessId}" IsNumber="True" FirstSort="Ascending" Width="64"/>
+        <vs:Column Title="CPU" Binding="{Binding LoadText}" SortBinding="{Binding Load}" IsNumber="True" Width="76"/>
+        <vs:Column Title="Memory" Binding="{Binding Process.WorkingSetSize, Converter={x:Static v:Converters.Bytes}}" SortBinding="{Binding Process.WorkingSetSize}" IsNumber="True" Sort="Descending" Width="88"/>
+        <vs:Column Title="Threads" Binding="{Binding Process.ThreadCount, Converter={x:Static v:Converters.Count}}" SortBinding="{Binding Process.ThreadCount}" IsNumber="True" Width="80"/>
+        <vs:Column Title="Handles" Binding="{Binding Process.HandleCount, Converter={x:Static v:Converters.Count}}" SortBinding="{Binding Process.HandleCount}" IsNumber="True" Width="80"/>
+        <vs:Column Title="Started" Binding="{Binding Process.CreationDate, Converter={x:Static v:Converters.DayAndTime}}" SortBinding="{Binding Process.CreationDate}" IsNumber="True" Width="120"/>
+      </vs:Table>
+    </DockPanel>
+
+    <!-- Keep the shared scrollbar within the inspector's allocated column. -->
+    <ScrollViewer Grid.Column="1" Width="320" Margin="24,0,0,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
+                  AutomationProperties.Name="Process inspector" IsVisible="{Binding Current, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <StackPanel Spacing="24" Margin="0,0,8,0">
+        <vs:Section Number="02" Title="Process details" Boxed="False">
+          <TextBlock Classes="note" Text="{Binding SelectionNote}" IsVisible="{Binding SelectionNote, Converter={x:Static ObjectConverters.IsNotNull}}" TextWrapping="Wrap"/>
+          <vs:DetailList ItemsSource="{Binding Shared}" TitleBinding="{Binding Name}" ValueBinding="{Binding Value}"/>
+        </vs:Section>
+        <vs:Section Number="03" Title="Platform details" IsVisible="{Binding HasSystemOnly}">
+          <vs:DetailList ItemsSource="{Binding SystemOnly}" TitleBinding="{Binding Name}" ValueBinding="{Binding Value}"/>
+        </vs:Section>
+        <vs:Section Number="04" Title="Executable" Boxed="False">
+          <SelectableTextBlock Text="{Binding Path}" TextWrapping="Wrap"/>
+          <Button Classes="small" Content="Read as administrator" HorizontalAlignment="Left" IsVisible="{Binding OffersAdministrator}" Command="{Binding ReadAsAdministratorCommand}"/>
+          <SelectableTextBlock Foreground="{DynamicResource Vs.Brush.Soft}" Text="{Binding CommandLine}" TextWrapping="Wrap" IsVisible="{Binding CommandLine, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+          <TextBlock Classes="note" Text="The command line is hidden, because it can contain passwords. Change this in Settings, under Privacy." IsVisible="{Binding Settings.HideCommandLines.IsOn}"/>
+        </vs:Section>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</vs:AppPage>
