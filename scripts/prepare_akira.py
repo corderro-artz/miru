@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 AKIRA = ROOT / "artifacts" / "akira"
 FEED = ROOT / "artifacts" / "feed"
-REPOSITORY = "https://github.com/corderro-artz/akira.git"
+REPOSITORY = "https://github.com/vaporsoft-dev/akira.git"
 
 
 def prepare():
