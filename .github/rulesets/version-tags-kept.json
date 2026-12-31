@@ -5,18 +5,18 @@
   "bypass_actors": [],
   "conditions": {
     "ref_name": {
-      "exclude": [],
       "include": [
         "refs/tags/v*"
-      ]
+      ],
+      "exclude": []
     }
   },
   "rules": [
     {
-      "type": "deletion"
+      "type": "update"
     },
     {
-      "type": "update"
+      "type": "deletion"
     },
     {
       "type": "non_fast_forward"
