@@ -2,8 +2,8 @@
 
 ## Branches and commits
 
-- Every change to main goes through a pull request. Never commit or push directly to main, not even for a small fix, and not even when a tool or GitHub would allow it.
-- Work on a branch named <type>/<short-description>, where <type> is a Conventional Commits type, such as feat/polling or fix/cpu-load.
+- Commit small inline fixes straight to main, including fixes made by agents. Pushing them still needs my approval.
+- For larger tasks and feature sets, work on a branch named <type>/<short-description>, where <type> is a Conventional Commits type, such as feat/polling or fix/cpu-load, and merge it into main through a pull request.
 - Use superpowers:using-git-worktrees before starting work, and superpowers:finishing-a-development-branch when it is done.
 - Commit always, in logical steps.
 - Write commit messages as Conventional Commits: feat: add polling, fix(app): keep the selection.
@@ -14,7 +14,7 @@
 - Open a pull request for every branch. Say in it what changed and which version bump it carries.
 - A pull request merges only when all three are true: the required CI check passes, I have reviewed it and said it is approved, and I merge it myself.
 - "Approved" means I said so in chat or on the pull request. GitHub requires zero approving reviews, because GitHub does not let me approve my own pull request, so waiting for my approval is your job, not GitHub's.
-- Agents never merge a pull request, never enable auto-merge, never use admin or bypass powers, and never change a ruleset or repo setting to get a merge through. When CI is green, report the pull request link and stop. I click Merge. The only exceptions are ones I have approved under Exceptions below.
+- Agents never merge a pull request, never enable auto-merge, and never change a ruleset or repo setting to get a merge through. They use the admin bypass for one thing only: pushing a small inline fix to main after I approved that push. When CI is green, report the pull request link and stop. I click Merge. The only exceptions are ones I have approved under Exceptions below.
 - Auto-merge stays off in every repo. "Automatically delete head branches" stays on.
 - CI/CD itself needs no approval from me.
 
@@ -24,7 +24,7 @@
 - PATCH: fixes only, with no change to how it is used.
 - MINOR: new features that break nothing.
 - MAJOR: breaking changes. Below 1.0, a breaking change bumps MINOR instead.
-- Bump the version in logical increments, in the same pull request as the work, with a changelog line.
+- Bump the version in logical increments, in the same commit or pull request as the work, with a changelog line.
 
 ## Version tags and releases
 
@@ -37,20 +37,33 @@ A tag is v followed by the project version. Miru uses -alpha, then -beta, then a
 - Make one tag per version. The tag is v followed by the version in the project files, and it points to a commit on main that came in through a merged pull request.
 - Every tag has one GitHub release with the same name. It is a pre-release if the tag has a suffix.
 - Push the tag with git first, and then run gh release create <tag> --verify-tag. ~/.githooks/pre-push refuses tags in another format, but it cannot see tags that gh creates. Never skip it with --no-verify.
-- Never move, rename or delete a published version tag, and never delete a release.
+- Never move, rename or delete a published version tag. Delete a release only when I ask for it.
 - Some repositories still have older tags in other formats. Leave them until I ask to change them.
 
-## Rulesets for Miru
+## Rulesets on every remote repo
 
-Keep these three GitHub rulesets active with exactly these names. Verify their definitions before feature work. None of them has a bypass actor, including me, except under an exception I have approved (see Exceptions below).
+Create all four as active GitHub rulesets, with exactly these names, when you create a new repo and before any feature work. Then read them back and compare their full contents with the text below, not only their names. Every existing public Vaporsoft repo has them too.
 
-1. Protect main. Target: the branch main. Rules: restrict deletions, block force pushes, require a pull request before merging with 0 required approvals, and require the status check `ci`. Result: no direct pushes, no force pushes, no deletion, and a merge only through a pull request with CI passing.
-2. Protect version tags. Target: tags matching v*. Rules: restrict updates, restrict deletions, block force pushes. Creation stays allowed.
-3. Valid version tags only. Target: all tags, except those matching one of these patterns: refs/tags/v[0-9]*.[0-9]*.[0-9], refs/tags/v[0-9]*.[0-9]*.[0-9][0-9], refs/tags/v[0-9]*.[0-9]*.[0-9]*-alpha, refs/tags/v[0-9]*.[0-9]*.[0-9]*-alpha.[0-9]*, refs/tags/v[0-9]*.[0-9]*.[0-9]*-beta, refs/tags/v[0-9]*.[0-9]*.[0-9]*-beta.[0-9]*, refs/tags/v[0-9]*.[0-9]*.[0-9]*-rc and refs/tags/v[0-9]*.[0-9]*.[0-9]*-rc.[0-9]*. Rule: restrict creation. Result: a tag whose name matches none of those patterns cannot be created. GitHub rejects its tag-name rule type on this plan, so these exclusions enforce a broad shape. The Miru validator rejects release candidates and numbered suffixes.
+1. `main: no force push or delete`. Target: the default branch. Rules: restrict deletions, block force pushes. No bypass, not even for me.
+2. `main: pull request with CI`. Target: the default branch. Rules: require a pull request before merging, with 0 required approvals, and require the status check `ci` from GitHub Actions. Bypass: the repository admin role, always, so that small inline fixes can go straight to main. In a repo whose own workflow has to push to main, also the deploy key, always, and nothing else.
+3. `Protect version tags`. Target: tags matching `refs/tags/v*`. Rules: restrict updates, restrict deletions, block force pushes. Creating them stays allowed. No bypass.
+4. `Version tags only`. Target: all tags, except the 180 patterns described below. Rule: restrict creation. No bypass.
 
-- GitHub only matches the shape of a tag name, so CI also checks strict SemVer. The CI workflow is named CI and ends with one job named `ci` that needs every other job. `ci` is the only required status check. The release workflow stops if the tag does not match the pattern or does not equal the project version.
-- If a repo I ask you to work on is missing any of these, or has them under another name, tell me and offer to add or rename them.
-- If GitHub cannot enforce one of these on a repo, tell me which one.
+The 180 patterns are every combination of `refs/tags/v<major>.<minor>.<patch><suffix>`, where:
+
+- `<major>` is `[0-9]` or `[1-9][0-9]` (0 to 99).
+- `<minor>` and `<patch>` are each `[0-9]`, `[1-9][0-9]` or `[1-9][0-9][0-9]` (0 to 999).
+- `<suffix>` is nothing, or `-alpha`, `-beta` or `-rc`, each alone, followed by `.[2-9]`, or followed by `.[1-9][0-9]`.
+
+More on these four:
+
+- Leave immutable releases off in every repo, so that a mistaken release can be fixed or removed quickly.
+- GitHub only matches the shape of a tag name, so CI also checks strict SemVer. The CI workflow is named CI and ends with one job named `ci` that needs every other job. `ci` is the only required status check. The release workflow stops if the tag does not match the strict pattern or does not equal the version in the project files.
+- Leave `main: pull request with CI` off a repo that has no `ci` check on pull requests. Add it once that is fixed. The other three still apply.
+- GitHub does not allow the GitHub Actions app as a bypass, not in a personal account and not in an organization. A workflow that has to push to main uses a deploy key instead: one write key per repo, its private half stored only as that repo's Actions secret `MAIN_PUSH_KEY`, and loaded only in the job that pushes. A job that installs packages or runs other people's code never gets the key. A push made with the key starts workflows, so check that nothing loops or runs twice.
+- Never put these rulesets on an nfty-public repo. nfty creates it and tags its releases <set>-v<number>, which `Version tags only` would block.
+- If a repo I ask you to work on is missing any of these, has them under another name, or has different contents, tell me and offer to fix it.
+- If GitHub cannot enforce one of these on a repo, such as a private repo on my plan, tell me which one.
 
 ## Exceptions
 

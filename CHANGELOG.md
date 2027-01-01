@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2-alpha
+
+- Describe the four GitHub rulesets that protect this repository, in the contributor rules and in the stored ruleset files. The app is unchanged.
+
 ## 0.1.1-alpha
 
 - Build the Akira packages from the library's new home, `vaporsoft-dev/akira`, at the same commit.
